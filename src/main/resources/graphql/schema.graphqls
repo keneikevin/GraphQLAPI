@@ -1,0 +1,27 @@
+schema {
+    query: Query
+    mutation: Mutation
+}
+
+type Item {
+    id: ID!
+    title: String!
+    description: String!
+}
+
+input ItemInput {
+    id: ID
+    title: String
+    description: String
+}
+
+type Query {
+    allItems: [Item]
+    findById(id: ID!): Item
+}
+
+type Mutation {
+    createItem(employee: ItemInput): String
+    updateItem(employee: ItemInput): Boolean
+    deleteItem(id: ID!): Boolean
+}
