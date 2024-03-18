@@ -16,12 +16,12 @@ input ItemInput {
 }
 
 type Query {
-    allItems: [Item]
+    findAll: [Item]
     findById(id: ID!): Item
 }
 
 type Mutation {
-    createItem(employee: ItemInput): String
-    updateItem(employee: ItemInput): Boolean
-    deleteItem(id: ID!): Boolean
+    create(item: ItemInput): String
+    update(item: ItemInput): Boolean
+    delete(id: ID!): Boolean
 }

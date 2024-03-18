@@ -14,20 +14,20 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Component
-public class ItemMutationResolver implements GraphQLMutationResolver {
+public class MutationResolver implements GraphQLMutationResolver {
     private final IItemRepository iItemRepository;
 
     @Autowired
-    public ItemMutationResolver(IItemRepository iItemRepository) {
+    public MutationResolver(IItemRepository iItemRepository) {
         this.iItemRepository = iItemRepository;
     }
 
-    public DataFetcher<UUID> createItemDataFetcher() {
+    public DataFetcher<UUID> createDataFetcher() {
         return environment -> {
             System.out.println("SAVE");
             Map<String, Object> arguments = environment.getArguments();
-            Item item = this.mapToEmployee(arguments);
-            Map<String, Object> itemData = (Map<String, Object>) arguments.get("employee");
+            Item item = this.mapToData(arguments);
+            Map<String, Object> itemData = (Map<String, Object>) arguments.get("item");
             System.out.println(itemData);
 
             this.iItemRepository.save(item)
@@ -37,12 +37,12 @@ public class ItemMutationResolver implements GraphQLMutationResolver {
         };
     }
 
-    public DataFetcher<Boolean> updateItemDataFetcher() {
+    public DataFetcher<Boolean> updateDataFetcher() {
         return environment -> {
             System.out.println("UPDATE");
             Map<String, Object> arguments = environment.getArguments();
 //            Long id = Long.valueOf(arguments.get("id").toString());
-            Item item = this.mapToEmployee(arguments);
+            Item item = this.mapToData(arguments);
             System.out.println(item);
 
             this.iItemRepository.update(item)
@@ -52,7 +52,7 @@ public class ItemMutationResolver implements GraphQLMutationResolver {
         };
     }
 
-    public DataFetcher<Boolean> deleteItemDataFetcher() {
+    public DataFetcher<Boolean> deleteDataFetcher() {
         return environment -> {
             System.out.println("DELETE");
             Long id = this.getLong(environment.getArgument("id").toString());
@@ -64,8 +64,8 @@ public class ItemMutationResolver implements GraphQLMutationResolver {
         };
     }
 
-    private Item mapToEmployee(Map<String, Object> arguments) {
-        Map<String, Object> data = (Map<String, Object>) arguments.get("employee");
+    private Item mapToData(Map<String, Object> arguments) {
+        Map<String, Object> data = (Map<String, Object>) arguments.get("item");
 
         Optional<Long> idOptional = Optional.ofNullable(this.getLong(data, "id"));
         Optional<String> titleOptional = Optional.ofNullable(this.getString(data, "title"));

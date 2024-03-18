@@ -1,9 +1,8 @@
 package com.reactive.graphql.config;
 
-import com.iclock.attendance.resolver.BookGraphQLResolver;
-import com.iclock.attendance.resolver.EmployeeMutationResolver;
-import com.iclock.attendance.resolver.EmployeeQueryResolver;
-import com.reactive.graphql.resolver.ItemGraphQLResolver;
+import com.reactive.graphql.model.Item;
+import com.reactive.graphql.resolver.GraphQLResolver;
+import com.reactive.graphql.resolver.MutationResolver;
 import graphql.GraphQL;
 import graphql.schema.GraphQLSchema;
 import graphql.schema.idl.RuntimeWiring;
@@ -15,17 +14,21 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
+import reactor.core.publisher.Flux;
 
 import java.io.File;
 import java.io.IOException;
 
 @Configuration
 public class GraphQLConfig {
-    private final ItemGraphQLResolver itemResolver;
+    private final GraphQLResolver itemResolver;
+    private final MutationResolver mutationResolver;
 
     @Autowired
-    public GraphQLConfig(ItemGraphQLResolver itemResolver) {
+    public GraphQLConfig(GraphQLResolver itemResolver,
+                         MutationResolver mutationResolver) {
         this.itemResolver = itemResolver;
+        this.mutationResolver = mutationResolver;
     }
 
     @Bean(name = "graphQLBean")
@@ -49,12 +52,14 @@ public class GraphQLConfig {
     RuntimeWiring runtimeWiring() {
         return RuntimeWiring.newRuntimeWiring()
                 .type("Query", builder -> builder
-                        .dataFetcher("books", this.itemResolver.getAllItemsDataFetcher())
+                                .dataFetcher("findAll", this.itemResolver.getAllItemsDataFetcher())
+                                .dataFetcher("findById", this.itemResolver.getItemByIdDataFetcher())
+                        // Add more mutation resolvers as needed
                 )
                 .type("Mutation", builder -> builder
-                                .dataFetcher("createEmployee", this.employeeMutationResolver.createEmployeeDataFetcher())
-                                .dataFetcher("updateEmployee", this.employeeMutationResolver.updateEmployeeDataFetcher())
-                                .dataFetcher("deleteEmployee", this.employeeMutationResolver.deleteEmployeeDataFetcher())
+                                .dataFetcher("create", this.mutationResolver.createDataFetcher())
+                                .dataFetcher("update", this.mutationResolver.updateDataFetcher())
+                                .dataFetcher("delete", this.mutationResolver.deleteDataFetcher())
                         // Add more mutation resolvers as needed
                 )
                 .build();
