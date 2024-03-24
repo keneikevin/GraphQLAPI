@@ -24,7 +24,6 @@ public class MutationResolver implements GraphQLMutationResolver {
 
     public DataFetcher<UUID> createDataFetcher() {
         return environment -> {
-            System.out.println("SAVE");
             Map<String, Object> arguments = environment.getArguments();
             Item item = this.mapToData(arguments);
             Map<String, Object> itemData = (Map<String, Object>) arguments.get("item");
