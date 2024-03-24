@@ -24,14 +24,17 @@ public class MutationResolver implements GraphQLMutationResolver {
 
     public DataFetcher<UUID> createDataFetcher() {
         return environment -> {
+            System.out.println("SAVE");
             Map<String, Object> arguments = environment.getArguments();
-            Item item = this.mapToData(arguments);
+            Item newItem = this.mapToData(arguments);
             Map<String, Object> itemData = (Map<String, Object>) arguments.get("item");
             System.out.println(itemData);
 
-            this.iItemRepository.save(item)
+            this.iItemRepository.save(newItem)
                     .onErrorResume(error -> Mono.empty())
-                    .subscribe();
+                    .subscribe(item -> System.out.println("Received item: " + item),
+                            error -> System.err.println("An error occurred: " + error.getMessage()),
+                            () -> System.out.println("Subscription completed successfully"));
             return UUID.randomUUID();
         };
     }
@@ -40,13 +43,13 @@ public class MutationResolver implements GraphQLMutationResolver {
         return environment -> {
             System.out.println("UPDATE");
             Map<String, Object> arguments = environment.getArguments();
-//            Long id = Long.valueOf(arguments.get("id").toString());
-            Item item = this.mapToData(arguments);
-            System.out.println(item);
+            Item updateItem = this.mapToData(arguments);
 
-            this.iItemRepository.update(item)
+            this.iItemRepository.update(updateItem)
                     .onErrorResume(error -> Mono.empty())
-                    .subscribe();
+                    .subscribe(item -> System.out.println("Received item: " + item),
+                            error -> System.err.println("An error occurred: " + error.getMessage()),
+                            () -> System.out.println("Subscription completed successfully"));;
             return true;
         };
     }
