@@ -1,4 +1,4 @@
-## endpoit
+## Endpoint
 localhost:8080/item
 
 ## Request Body
