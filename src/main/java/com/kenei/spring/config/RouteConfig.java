@@ -1,6 +1,6 @@
-package com.reactive.graphql.config;
+package com.kenei.spring.config;
 
-import com.reactive.graphql.handler.GraphQLHandler;
+import com.kenei.spring.handler.GraphQLHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;

@@ -1,8 +1,7 @@
-package com.reactive.graphql.config;
+package com.kenei.spring.config;
 
-import com.reactive.graphql.model.Item;
-import com.reactive.graphql.resolver.GraphQLResolver;
-import com.reactive.graphql.resolver.MutationResolver;
+import com.kenei.spring.resolver.GraphQLResolver;
+import com.kenei.spring.resolver.MutationResolver;
 import graphql.GraphQL;
 import graphql.schema.GraphQLSchema;
 import graphql.schema.idl.RuntimeWiring;
@@ -14,7 +13,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
-import reactor.core.publisher.Flux;
 
 import java.io.File;
 import java.io.IOException;

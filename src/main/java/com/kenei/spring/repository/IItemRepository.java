@@ -1,6 +1,6 @@
-package com.reactive.graphql.repository;
+package com.kenei.spring.repository;
 
-import com.reactive.graphql.model.Item;
+import com.kenei.spring.model.Item;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 

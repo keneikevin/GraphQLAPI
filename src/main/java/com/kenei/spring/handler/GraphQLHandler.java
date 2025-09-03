@@ -1,6 +1,5 @@
-package com.reactive.graphql.handler;
+package com.kenei.spring.handler;
 
-import com.reactive.graphql.model.Item;
 import graphql.ExecutionInput;
 import graphql.GraphQL;
 import lombok.extern.log4j.Log4j2;
@@ -16,7 +15,6 @@ import reactor.core.publisher.Mono;
 
 import java.io.IOException;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 
 @Component
 @Log4j2

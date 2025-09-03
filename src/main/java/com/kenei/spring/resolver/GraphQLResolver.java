@@ -1,7 +1,7 @@
-package com.reactive.graphql.resolver;
+package com.kenei.spring.resolver;
 
-import com.reactive.graphql.model.Item;
-import com.reactive.graphql.repository.IItemRepository;
+import com.kenei.spring.model.Item;
+import com.kenei.spring.repository.IItemRepository;
 import graphql.kickstart.tools.GraphQLQueryResolver;
 import graphql.schema.DataFetcher;
 import org.springframework.beans.factory.annotation.Autowired;
